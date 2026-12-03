@@ -43,7 +43,7 @@ Relay Chief offers two ways for Claude Code to ask for permission:
 
 ## Known issue: local checker with a small window
 
-If you point Claude Code's auto mode checker at a local model with a small context window, the checker prompt can grow past that window. Every check is then refused with a context-length error, and Claude Code does not compact the session or show a message (seen in the session, not in logs). The reporter saw the same command refused again and again and calls it a loop. Relay Chief does not change this behavior. A likely workaround, not yet tested, is to set the auto-compact point well under the checker model's window.
+If you point Claude Code's auto mode checker at a local model with a small context window, the checker prompt can grow past that window. Every check is then refused with a context-length error, and Claude Code does not compact the session or show a message (seen in the session, not in logs). The reporter saw the same command refused again and again and calls it a loop. Relay Chief does not change this behavior.
 
 Issue: https://github.com/Compass-AI-Group/relaychief/issues/4
 
