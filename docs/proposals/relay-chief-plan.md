@@ -22,7 +22,7 @@ Connector returns the answer, the app speaks it
 
 The product is the whole working chief of staff: the agent's instructions, the voice link, and the pattern of it directing other agents. It is not only a connector.
 
-The design comes from an existing private bridge (files `voice_mcp.py`, `voice_reply.py` and a setup guide). This plan turns that private bridge into something a stranger can install safely.
+The design comes from the original bridge (a connector, a reply script and a setup guide). This plan turns the original bridge into something a stranger can install safely.
 
 ### Plain words used in this plan
 
@@ -38,22 +38,22 @@ The threat model adds a few more terms where it needs them.
 
 ## 2. Decisions the owner has already made
 
-These come from the owner's interview record (`REQUIREMENTS.md`, items 1 to 18) and the task request. They are not reopened here.
+These come from the owner's interview record (items 1 to 18) and the task request. They are not reopened here.
 
 - The audience is non-technical. Anyone must be able to install it without help from the owner.
-- The owner's own Mac stays local-only. It never runs the online mode.
-- Phone voice is in scope, through an online connector, which is the main mode for other users (`REQUIREMENTS.md:15`). Local-only is the fallback.
+- The development computer stays local-only. It never runs the online mode.
+- Phone voice is in scope, through an online connector, which is the main mode for other users. Local-only is the fallback.
 - Install is one command.
 - Build order is local bridge, then installer, then phone connector.
-- Voice is the user's own choice, and the product warns every user before they turn it on (`REQUIREMENTS.md:9-11`).
-- Routine requests may be spoken. Messages to real people, deletions, purchases and infrastructure changes are read back and wait for a typed yes (`REQUIREMENTS.md:18`). Under the Careful choice a spoken yes never approves one of those. Under the bypass choice the tool does not force that typed yes for a push, a delete or a send (next item), so the read-back there rests on instructions alone, and whether item 18 still holds there is open question Q12.
+- Voice is the user's own choice, and the product warns every user before they turn it on.
+- Routine requests may be spoken. Messages to real people, deletions, purchases and infrastructure changes are read back and wait for a typed yes. Under the Careful choice a spoken yes never approves one of those. Under the bypass choice the tool does not force that typed yes for a push, a delete or a send (next item), so the read-back there rests on instructions alone, and whether item 18 still holds there is open question Q12.
 - Push, delete and send use Claude Code's default approval behavior. Relay Chief adds no override for those three. With the narrow allow list they ask by default. With bypass, the default is that nothing asks, so a push, a delete or a send runs without a prompt. "Send" means a message or email to a real person or an outside service through a connected account. It does not mean a message between sessions or the voice reply. What the default does under each choice is unverified (threat model section 8, item 16).
 - Relay Chief is not a way around Claude Code's defaults. It follows Claude Code's own security standards and does not change or weaken those defaults. The README and the lessons-learned section, which are separate deliverables, say so in these words. For the owner to see before G4: this sentence is meant narrowly. Relay Chief uses only Claude Code's own permission settings. It does not patch, bypass or switch off Claude Code's safety checks. The allow list lets the routine actions shown on the screen run without asking.
-- Telling users to keep one pinned chat, or to type a first message before speaking, is not acceptable as the way the product works: "I can't tell people to do that" (`REQUIREMENTS.md:8`). Today's workaround (`SETUP.md:89-99`) is exactly that, so it can only be a stopgap. Q3 asks what that means for releasing Phases 1 and 2.
-- A short local log that deletes itself, 7 days proposed (`REQUIREMENTS.md:26`).
-- First public version targets Mac and Linux, with tmux and Herdr both supported. Windows is out (`REQUIREMENTS.md:23`).
-- No support is promised. GitHub issues are allowed (`REQUIREMENTS.md:27`).
-- No tunnel, public URL, third-party relay or network software install without a written plan and the owner's explicit approval (`REQUIREMENTS.md:12`).
+- Telling users to keep one pinned chat, or to type a first message before speaking, is not acceptable as the way the product works: "I can't tell people to do that". Today's workaround is exactly that, so it can only be a stopgap. Q3 asks what that means for releasing Phases 1 and 2.
+- A short local log that deletes itself, 7 days proposed.
+- First public version targets Mac and Linux, with tmux and Herdr both supported. Windows is out.
+- No support is promised. GitHub issues are allowed.
+- No tunnel, public URL, third-party relay or network software install without a written plan and the owner's explicit approval.
 
 ## 3. Scope
 
@@ -65,7 +65,7 @@ In scope:
 4. Voice warnings shown before a user turns voice on.
 5. A one-command installer for Mac and Linux that sets all of this up on the user's own computer.
 6. An online connector so a chat started on a phone, including one started in voice, can reach the user's chief of staff. Each user runs it on their own computer and accounts. Nothing runs through the owner or Compass AI Group.
-7. A plain, step-by-step user setup guide for a non-technical reader. It covers the whole multi-agent arrangement and the paid Claude plan requirement (`REQUIREMENTS.md:22`). Scope and outline are in section 5.
+7. A plain, step-by-step user setup guide for a non-technical reader. It covers the whole multi-agent arrangement and the paid Claude plan requirement. Scope and outline are in section 5.
 8. A short local request log with automatic deletion.
 9. Bootstrapping instructions: the single entry point the setup guide and the installer both hang off, from a new user with nothing to a working Relay Chief. Section 5 says where it lives and what it covers.
 
@@ -73,15 +73,15 @@ In scope:
 
 - Windows.
 - Any server, relay, account or service run by the owner or Compass AI Group. Users bring their own.
-- Anything on the owner's own Mac beyond the local bridge he already has. No release step touches his setup.
-- Letting the chief speak first or interrupt. A voice chat speaks only when the user speaks or a tool returns (`SETUP.md:122`).
-- Approving a risky action by voice (decided, `REQUIREMENTS.md:18`).
+- Anything on the development computer beyond the local bridge. No release step touches that setup.
+- Letting the chief speak first or interrupt. A voice chat speaks only when the user speaks or a tool returns.
+- Approving a risky action by voice (decided).
 - Telemetry, analytics or any data sent to the project.
 - Auto-update.
 - Paid tiers, hosting, billing.
 - A native phone app. The phone uses the Claude app.
-- Reading web pages or documents inside the voice chat. The voice project does nothing else, because anything it reads could carry a planted instruction (`SETUP.md:73`).
-- Fixing Anthropic's limit that a chat started in voice does not load local connectors (`SETUP.md:66`, `SETUP.md:78-87`). Phase 3 routes around it. It does not fix it.
+- Reading web pages or documents inside the voice chat. The voice project does nothing else, because anything it reads could carry a planted instruction.
+- Fixing Anthropic's limit that a chat started in voice does not load local connectors. Phase 3 routes around it. It does not fix it.
 
 ## 5. The three phases and the written deliverables
 
@@ -99,8 +99,8 @@ Build order, with the two written deliverables placed in it:
 What it delivers:
 
 - The bootstrapping instructions, first draft (see "Bootstrapping instructions" below).
-- The connector, rewritten from the private bridge with the fixes in section 6: no personal paths or names, settings in one config file, a safer way to find the chief's terminal pane, tickets that cannot collide, a private data folder, and 7-day deletion of requests, answers and logs.
-- Terminal support for Herdr and tmux. tmux is not built today (`SETUP.md:31`, `SETUP.md:121`).
+- The connector, rewritten from the original bridge with the fixes in section 6: no personal paths or names, settings in one config file, a safer way to find the chief's terminal pane, tickets that cannot collide, a private data folder, and 7-day deletion of requests, answers and logs.
+- Terminal support for Herdr and tmux. tmux is not built today.
 - Starter instructions for each role (chief, Orcistrator, worker) and the desktop project instructions, with a list of speech-recognition fixes the user can edit. Each voice line carries a marker with a per-install random tag (`[VOICE vN]` plus the tag). The chief sees the tag on every real line, so the tag only stops text planted by someone who has never seen one.
 - The voice warning text (for the owner to approve, gate G4).
 - A reply script that takes the answer from standard input (a quoted block of text), never as a double-quoted argument, with starter instructions that say so.
@@ -127,7 +127,7 @@ What it delivers:
 - The one-command path added to the bootstrapping instructions and the guide.
 - What it installs and what it leaves to the guide: see "What to install first" below.
 
-The installer is the highest-risk part of the first two phases. The threat model treats it as a primary target: it runs as the user, and the files it edits decide what the connector runs every time the desktop app starts (`SETUP.md:50-58`) and what authority the chief gives to a voice line (`SETUP.md:59`).
+The installer is the highest-risk part of the first two phases. The threat model treats it as a primary target: it runs as the user, and the files it edits decide what the connector runs every time the desktop app starts and what authority the chief gives to a voice line.
 
 Done when: the installer runs on a clean Mac account and a clean Linux account, `doctor` passes, `uninstall` leaves both accounts as they were (compared file by file), and the tampered-installer rows of the threat model each have a passing check.
 
@@ -136,8 +136,8 @@ Done when: the installer runs on a clean Mac account and a clean Linux account, 
 What it delivers:
 
 - An online front end for the connector, so a chat that starts on the phone, in voice, reaches the user's chief of staff.
-- Sign-in by OAuth as the recommended mode. A long secret key in a request header is allowed as a weaker mode, with a clear warning (`REQUIREMENTS.md:17`).
-- Two ways to carry the traffic, the user's choice: a free third-party route (for example a Cloudflare Tunnel or a Tailscale Funnel) or a self-hosted route on the user's own domain or server. Each has its own warning (`REQUIREMENTS.md:16`).
+- Sign-in by OAuth as the recommended mode. A long secret key in a request header is allowed as a weaker mode, with a clear warning.
+- Two ways to carry the traffic, the user's choice: a free third-party route (for example a Cloudflare Tunnel or a Tailscale Funnel) or a self-hosted route on the user's own domain or server. Each has its own warning.
 - Online mode off by default, switched on by a separate command, with a status command that says whether it is on, and a one-step kill switch.
 - A reduced-authority rule for requests that arrive over the phone. Enforcing it probably needs a separate, restricted session (see Q4 and the threat model).
 - Step-by-step instructions the user follows. The installer does not install tunnel software in the first release (open question Q5).
@@ -205,10 +205,10 @@ Relay Chief assumes the following are already on the computer. The guide tells t
 | Needed first | Why | Notes |
 |---|---|---|
 | A computer running macOS or Linux | Windows is out of scope. | Whether the Claude desktop app exists on Linux is open (Q1). |
-| A paid Claude plan | The voice link and several sessions need it (`REQUIREMENTS.md:22`). | Every extra session uses the same plan allowance (threat model A10). The guide says how many tabs to start with. |
+| A paid Claude plan | The voice link and several sessions need it. | Every extra session uses the same plan allowance (threat model A10). The guide says how many tabs to start with. |
 | The Claude desktop app | The voice chat lives there. | |
 | Claude Code | Every chief, Orcistrator and worker is a Claude Code session. | |
-| A terminal tool: tmux or Herdr | Each session needs its own tab or pane, and the connector types into one. | Both are supported (`REQUIREMENTS.md:23`). |
+| A terminal tool: tmux or Herdr | Each session needs its own tab or pane, and the connector types into one. | Both are supported. |
 | Foreman | The Orcistrator uses it to run tasks with review. | How users get it is open (Q11). |
 | A local model server | Only for the optional Qwen worker. | Needs local hardware that can run a model. See below. |
 
@@ -238,7 +238,7 @@ Outline:
 6. Add your first section: run `add-section` for the project folder (Phase 2; by-hand copy before that), then open a tab for the Orcistrator and say which project it owns.
 7. Add workers: Opus and Sonnet tabs for that section, each its own tab. Name every tab by role and section. Optional: a Qwen worker (only if Q10 says so).
 8. How work flows: the user asks the chief, the chief hands it to the Orcistrator, the Orcistrator runs Foreman and gives tasks to workers. Which things need a typed yes under Careful, and the five steps of a hard action: the worker stops, the chief reads it back and names the tab, the user finds the tab by its name and types yes there.
-9. Turn on voice: read the warning, accept it, try one request. Why the chat sometimes will not load the connector (`SETUP.md:66`) and what to do.
+9. Turn on voice: read the warning, accept it, try one request. Why the chat sometimes will not load the connector and what to do.
 10. Check and fix: run `doctor`, read its answers, what to do for the common failures.
 11. Turn it off: how to stop each session, turn voice off, and uninstall.
 12. Phone (after Phase 3): the plan's own chapter, with the warning for each carrier.
@@ -270,60 +270,60 @@ Done when: a person who is not the owner follows it on a clean account, with no 
 
 ## 6. Release-readiness fixes in the existing bridge
 
-Report only. None of this code or these documents were changed. File and line numbers refer to the existing bridge's files. `voice-http.diff` line numbers are lines of that diff file. This section is technical, written for the person who makes the fixes and the reviewer.
+Report only. None of this code or these documents were changed. Components are named here, not code locations, and the original bridge's source is not published. This section is technical, written for the person who makes the fixes and the reviewer.
 
 
 ### Secrets
 
 | Where | Problem | Fix before release |
 |---|---|---|
-| `voice-http.diff:16-17`, `voice-http.diff:63` | The secret comes from an environment variable and is checked against the URL path. A path secret lands in proxy logs, browser history and screenshots. | Do not ship this design. Use OAuth or a header key (Phase 3 plan). |
-| `voice-http.diff:63` | The secret is compared with `==`, so the comparison time can leak where a guess went wrong. There is no rate limit or lockout. | Constant-time comparison, rate limit, lockout. |
-| `voice_mcp.py:47-54`, `voice_mcp.py:208-209` | Log and data folders are created with default permissions. Requests and answers are plain text and are never deleted. | Private folder (owner-only permissions), files owner-only, automatic deletion after 7 days. |
-| `voice_mcp.py:128`, `voice_mcp.py:180` | Error text from the terminal tool and from Python is returned to the chat. It can contain file paths. | Return a fixed plain message to the chat. Keep detail in the local log only. |
-| `SETUP.md` (step 2, `SETUP.md:50-56`) | The sample config shows a real absolute path. | Replace with placeholders the installer fills in. |
+| Web front end | The secret comes from an environment variable and is checked against the URL path. A path secret lands in proxy logs, browser history and screenshots. | Do not ship this design. Use OAuth or a header key (Phase 3 plan). |
+| Web front end | The secret is compared with `==`, so the comparison time can leak where a guess went wrong. There is no rate limit or lockout. | Constant-time comparison, rate limit, lockout. |
+| Connector | Log and data folders are created with default permissions. Requests and answers are plain text and are never deleted. | Private folder (owner-only permissions), files owner-only, automatic deletion after 7 days. |
+| Connector | Error text from the terminal tool and from Python is returned to the chat. It can contain file paths. | Return a fixed plain message to the chat. Keep detail in the local log only. |
+| Setup guide | The sample config shows a real absolute path. | Replace with placeholders the installer fills in. |
 
-No actual API key, token or password appears in `voice_mcp.py`, `voice_reply.py`, `SETUP.md` or `REQUIREMENTS.md`. The risk is the design, not a pasted secret. `project-instructions.txt` holds no secrets either, but it names the owner and private terms throughout (see the names table). `naming-prompt.md` exists in the same documents folder and was not reviewed. It needs the same check before release.
+No actual API key, token or password appears in the connector, the reply script, the setup guide or the requirements notes. The risk is the design, not a pasted secret. The desktop project's instructions hold no secrets either, but it names the owner and private terms throughout (see the names table). A naming prompt exists in the same documents folder and was not reviewed. It needs the same check before release.
 
 ### Personal paths
 
 | Where | Problem | Fix before release |
 |---|---|---|
-| `voice_mcp.py:13` | Default path to the terminal tool is under the owner's home folder. | Find the tool on the user's PATH at install time and write the result into config. |
-| `voice_mcp.py:11-12`, `voice_reply.py:9-10` | Data folder defaults to a folder inside the owner's repository. | Per-user data folder chosen by the installer. |
-| `SETUP.md:50-56` | The config example holds the owner's home path and a fixed Python install path. | Installer finds Python and fills in both. |
-| `SETUP.md:42` | Points to pages outside the repository. | Remove. Public docs must stand alone. |
+| Terminal tool lookup | Default path to the terminal tool is under the owner's home folder. | Find the tool on the user's PATH at install time and write the result into config. |
+| Data folder | Data folder defaults to a folder inside the owner's repository. | Per-user data folder chosen by the installer. |
+| Setup guide | The config example holds the owner's home path and a fixed Python install path. | Installer finds Python and fills in both. |
+| Setup guide | Points to pages outside the repository. | Remove. Public docs must stand alone. |
 
 ### Hardcoded names and setup-specific behavior
 
 | Where | Problem | Fix before release |
 |---|---|---|
-| `voice_mcp.py:14-15` | Default pane title is the owner's agent name. | Name comes from config, set during install. |
-| `voice_mcp.py:1`, `voice_mcp.py:17`, `voice_mcp.py:21`, `voice_mcp.py:23` | Module description and tool text name the owner. | Neutral wording ("the user"). |
-| `voice_mcp.py:100`, `voice_mcp.py:128`, `voice_mcp.py:132` | Error and wait messages carry a fixed agent name. | Use the configured agent name. |
-| `voice_mcp.py:32-34`, `voice_mcp.py:145-164` | A status tool reads local state files that exist on one setup only. It is useless to anyone else and exposes that state. | Remove from the public connector, or make it a plugin that reads a file the user chooses. Not in the online connector. |
-| `SETUP.md:3`, `SETUP.md:7`, `SETUP.md:12`, `SETUP.md:14-18`, `SETUP.md:44`, `SETUP.md:59-60`, `SETUP.md:68`, `SETUP.md:105-106`, `SETUP.md:116` | Owner's name, project and agent names, and a model name used as the example of misheard words. | Rewrite for a general reader. |
-| `project-instructions.txt:1`, `:3`, `:11`, `:13`, `:15`, `:17` | The desktop project's instructions name the owner and private terms, and point at a status tool. They also tell the chat to relay every request "without being asked" and "never ask permission first" (line 3), which the threat model treats as a risk. | Rewrite as part of the starter text. Review the "never ask" wording. |
-| `REQUIREMENTS.md` (whole file) | An interview log in the owner's words with times, a private tracker id (`REQUIREMENTS.md:28`) and private terms. | Do not ship. Convert to a public requirements page without names or times. |
-| the chief's instructions file, voice section | The rule that makes the chief treat a `[VOICE vN]` line as the owner. Written for one setup. The reply rule ("Answer by running ... `voice_reply.py vN "<answer>"`") puts the answer in double quotes. | Rewrite as the starter instructions. Pass the answer on standard input. |
+| Connector settings | Default pane title is the owner's agent name. | Name comes from config, set during install. |
+| Connector | Module description and tool text name the owner. | Neutral wording ("the user"). |
+| Connector | Error and wait messages carry a fixed agent name. | Use the configured agent name. |
+| Status tool | A status tool reads local state files that exist on one setup only. It is useless to anyone else and exposes that state. | Remove from the public connector, or make it a plugin that reads a file the user chooses. Not in the online connector. |
+| Setup guide | Owner's name, project and agent names, and a model name used as the example of misheard words. | Rewrite for a general reader. |
+| Desktop project instructions | The desktop project's instructions name the owner and private terms, and point at a status tool. They also tell the chat to relay every request "without being asked" and "never ask permission first", which the threat model treats as a risk. | Rewrite as part of the starter text. Review the "never ask" wording. |
+| Requirements notes (whole file) | An interview log in the owner's words with times, a private tracker id and private terms. | Do not ship. Convert to a public requirements page without names or times. |
+| Chief's instructions, voice section | The rule that makes the chief treat a `[VOICE vN]` line as the owner. Written for one setup. The reply rule ("Answer by running ... the reply script with the ticket and the answer") puts the answer in double quotes. | Rewrite as the starter instructions. Pass the answer on standard input. |
 
 ### Behavior that needs a fix, not only a rename
 
 | Where | Problem | Fix before release |
 |---|---|---|
-| `voice_mcp.py:88-100`, `voice_mcp.py:125` | The pane is found by title and the text is typed into whichever pane matches. Any program can set a terminal title. If the chief's session has ended, the pane is a shell, and the spoken words run as shell commands. | Pin the pane id at install time. Before typing, check the pane is running the agent. Refuse otherwise. |
-| `voice_mcp.py:77-85`, `voice_mcp.py:103-115` | A damaged counter file restarts tickets at 1, and the connector then reads the old answer for the new ticket. Outbox files are never deleted. Two connector processes can share a ticket. | Random ticket suffix, answer must postdate the request, deletion after use. |
-| `voice_mcp.py:63-66` | The cleaner removes characters below space but keeps DEL and the 0x80 to 0x9f range, some of which terminals treat as control codes. DEL is the delete-back key. | Allow only printable characters. |
-| `voice_mcp.py:125` | The request is typed as keystrokes into the same pane where the chief shows its permission questions and the user types. Nothing checks that the chief is idle at an empty prompt. `SETUP.md:69` already records a voice line merging with the user's own typing. | Type only when the chief is idle at an empty prompt. Refuse during a permission question or half-typed line. Needs checking for Herdr and tmux. |
-| `voice_reply.py:16`, the chief's instructions (reply rule), `SETUP.md:17` | The answer is passed as a double-quoted argument. Double quotes do not stop `$(...)` or backticks, so a quoted email or web page can run as a command if the chief does not escape it. | The reply script reads the answer from standard input. The instructions say how. |
-| `voice_mcp.py:137-142` | `check_chief` accepts any ticket whose inbox file exists. Tickets are sequential and kept, so anyone who can call it can read old answers. | Random ticket ids and deletion after use. |
-| `voice_reply.py:17`, `voice_reply.py:23-28` | A reply for a ticket can overwrite an earlier reply. | Refuse a second reply for one ticket. |
-| `voice_mcp.py:122-125` | The marker is `[VOICE vN]` with a counter, so anyone who has seen one line can write a fake. | Add a per-install random tag to the marker. The chief sees the tag on every real line, so it only stops text planted by someone who has never seen one. |
-| `voice-http.diff:79-85` | A negative `Content-Length` passes the size check and makes the read wait until the connection closes. A non-numeric one raises an error. | Reject both. Cap the body at about 16 KB, not 1 MiB (`voice-http.diff:18`); the message itself is cut to 2000 characters (`voice_mcp.py:66`). |
-| `voice-http.diff:102` | A session id is issued and never checked. | Check it, or do not issue one. |
-| `voice-http.diff:113`, `voice_mcp.py:74`, `voice_mcp.py:103-115` | One thread per request, each holding up to 50 seconds. A few requests can use up every thread. | Fixed worker pool, a queue limit, a shorter wait. |
-| No file | The 11-test spec mentioned in `SETUP.md:42` is not in the code repository. There are no tests next to the code. | Tests ship with the code (Phase 1). |
-| No file | No license header or notice in the existing scripts. | Add the MIT notice when the code moves to the Relay Chief repository. |
+| Terminal tool lookup | The pane is found by title and the text is typed into whichever pane matches. Any program can set a terminal title. If the chief's session has ended, the pane is a shell, and the spoken words run as shell commands. | Pin the pane id at install time. Before typing, check the pane is running the agent. Refuse otherwise. |
+| Ticket counter | A damaged counter file restarts tickets at 1, and the connector then reads the old answer for the new ticket. Outbox files are never deleted. Two connector processes can share a ticket. | Random ticket suffix, answer must postdate the request, deletion after use. |
+| Input cleaner | The cleaner must allow only printable characters. Delete (DEL) and the 0x80 to 0x9f range can act as control codes in some terminals; DEL is the delete-back key. | Allow only printable characters. |
+| Connector | The request is typed as keystrokes into the same pane where the chief shows its permission questions and the user types. Nothing checks that the chief is idle at an empty prompt. The setup guide already records a voice line merging with the user's own typing. | Type only when the chief is idle at an empty prompt. Refuse during a permission question or half-typed line. Needs checking for Herdr and tmux. |
+| Reply script, chief's instructions | The answer is passed as a double-quoted argument. Double quotes do not stop `$(...)` or backticks, so a quoted email or web page can run as a command if the chief does not escape it. | The reply script reads the answer from standard input. The instructions say how. |
+| Connector | `check_chief` accepts any ticket whose inbox file exists. Tickets are sequential and kept, so anyone who can call it can read old answers. | Random ticket ids and deletion after use. |
+| Reply script | A reply for a ticket can overwrite an earlier reply. | Refuse a second reply for one ticket. |
+| Connector | The marker is `[VOICE vN]` with a counter, so anyone who has seen one line can write a fake. | Add a per-install random tag to the marker. The chief sees the tag on every real line, so it only stops text planted by someone who has never seen one. |
+| Web front end | A negative `Content-Length` passes the size check and makes the read wait until the connection closes. A non-numeric one raises an error. | Reject both. Cap the body at about 16 KB, not 1 MiB; the message itself is cut to 2000 characters. |
+| Web front end | A session id is issued and never checked. | Check it, or do not issue one. |
+| Web front end, connector | One thread per request, each holding up to 50 seconds. A few requests can use up every thread. | Fixed worker pool, a queue limit, a shorter wait. |
+| Tests | The 11-test spec mentioned in the setup guide is not in the code repository. There are no tests next to the code. | Tests ship with the code (Phase 1). |
+| Tests | No license header or notice in the existing scripts. | Add the MIT notice when the code moves to the Relay Chief repository. |
 
 ## 7. Owner approval gates
 
@@ -336,7 +336,7 @@ Each gate needs the owner's written, dated approval of that exact item, recorded
 | G3 | Phase 2 start, after Phase 1 passes its checks | Installer code |
 | G4 | The exact voice warning text and the exact permission-choice screen text | Phase 1 test with outside users, and any release (see Q3) |
 | G5 | The Phase 3 written plan: sign-in design, carriers, updated threat model | Any Phase 3 code |
-| G6 | Each network-facing part: the front end that listens for requests. Any listener or tunnel test runs on a separate computer, never the owner's Mac. A second user account on his Mac does not count. | Building or running it |
+| G6 | Each network-facing part: the front end that listens for requests. Any listener or tunnel test runs on a separate computer, never the development computer. A second user account on it does not count. | Building or running it |
 | G7 | Each tunnel or public URL option, one by one | Building, testing or documenting it as ready |
 | G8 | Each third-party relay (a service that carries or can see the traffic) | Same |
 | G9 | Each network software install, including any dependency the installer fetches and any tunnel software | Same |
@@ -350,7 +350,7 @@ No work contacts anyone outside this review. Messages, posts and emails about Re
 
 Each has options and a recommendation. Terminal support (Herdr and tmux) and the rule that risky actions need a typed yes are already decided for Careful (section 2), so they are not asked again. Q12 asks the typed-yes rule again for bypass. Q1, Q2, Q4, Q6, Q10, Q11, Q12, Q13, Q14 and Q15 block the Phase 1 build. Q12 to Q15 come from the permission choice and are not decided here. Q4 does because the marker on each voice line and the permission settings ship in Phase 1, and phone mode has to fit them. Q10 and Q11 do because the bootstrapping instructions, written first in Phase 1, name what a user installs. Q3 blocks the first release. Q5, Q7, Q8 and Q9 can wait until their phase.
 
-**Q1. Which computers can the desktop-app link support at first?** The decision (item 13) says Mac and Linux. The setup guide and the config path in it are for macOS (`SETUP.md:29`, `SETUP.md:50`). I could not confirm, because no network use is allowed, that the Claude desktop app exists on Linux.
+**Q1. Which computers can the desktop-app link support at first?** The decision (item 13) says Mac and Linux. The setup guide and the config path in it are for macOS. I could not confirm, because no network use is allowed, that the Claude desktop app exists on Linux.
 - A. Mac and Linux, same install. Risky if the desktop app has no Linux version.
 - B. Mac only for the voice link in v1. Linux users can run the terminal side and use the typed path.
 - C. Check Anthropic's pages first, then pick A or B.
@@ -362,13 +362,13 @@ Recommendation: C. It is a read-only check done before the Phase 1 build. If Lin
 - C. Only in the guide.
 Recommendation: A, with the draft text sent to you for approval (G4). C leaves a person who skips the guide uninformed.
 
-**Q3. May Phases 1 and 2 be released publicly before Phase 3 exists?** Phase 1 needs the typed-first workaround for a new voice chat, and the owner has said users must not be told to do that (`REQUIREMENTS.md:8`).
+**Q3. May Phases 1 and 2 be released publicly before Phase 3 exists?** Phase 1 needs the typed-first workaround for a new voice chat, and the owner has said users must not be told to do that.
 - A. Release Phases 1 and 2 as a local-only version, with the workaround documented as a known limit of the Claude app. This breaks the owner's item 2 for those users.
 - B. Keep Phases 1 and 2 unreleased, used only by the owner and a few testers, until Phase 3 removes the need.
 - C. Release them to a small group of volunteers who accept the workaround, then release publicly with Phase 3.
 Recommendation: B for the public release, with the build and tests going ahead now. It keeps to the owner's rule. The cost is that nothing is public until Phase 3 is approved and built. C is the fallback if he wants early feedback.
 
-**Q4. How much may the phone do?** A request that arrives over the internet, from a stolen key or a hijacked tunnel, looks exactly like a request from the user. The "risky actions stay typed" rule lives in the chief's instructions ("Hard lines stay typed"; `SETUP.md:72`). It is a request to the model, not a lock. Claude Code permission settings apply to a whole session, not to one request. So "phone is read-only" cannot be enforced inside the same session the keyboard user works in, unless a custom check can tell where each request came from. That check would rely on a marker that a forged or damaged line could fake. An enforced read-only phone mode very likely needs its own separate, restricted session.
+**Q4. How much may the phone do?** A request that arrives over the internet, from a stolen key or a hijacked tunnel, looks exactly like a request from the user. The "risky actions stay typed" rule lives in the chief's instructions ("Hard lines stay typed"). It is a request to the model, not a lock. Claude Code permission settings apply to a whole session, not to one request. So "phone is read-only" cannot be enforced inside the same session the keyboard user works in, unless a custom check can tell where each request came from. That check would rely on a marker that a forged or damaged line could fake. An enforced read-only phone mode very likely needs its own separate, restricted session.
 - A. Same powers as local voice. Simple, and a stolen key could direct everyday work.
 - B. Phone is read-only, enforced by settings in the one chief session. Only works if a check can tell phone requests from keyboard ones, which is unverified. If it cannot, the whole session becomes read-only, keyboard included.
 - C. Phone reaches a second, restricted chief session with read-only settings and its own folder. Anything that changes something is queued for a typed yes in the main session. Costs: a second session runs all the time and uses more of the user's plan allowance (A10); the installer and the guide gain steps a non-technical user must follow; and a queued change carries text an attacker wrote into the main session, so only the read-back and the typed yes stop it there. The read-back must show the queued action word for word.
@@ -400,7 +400,7 @@ Recommendation: C, as decided, but the Phase 3 plan starts with a read-only chec
 - C. A downloadable file the user opens and reads first.
 Recommendation: B. The checksum travels with the command and not with the download, so someone who swaps only the download is caught. It does not protect against a swapped command on a fake page, which is why G10 fixes one official location. Note for Phase 2: the checking tool is `shasum -a 256` on a Mac and `sha256sum` on most Linux systems, so the pasted line must handle both.
 
-**Q9. Name and licensing.** `REQUIREMENTS.md:28` records a name conflict you accepted. Using "Claude" in a product name or description can raise trademark questions. Voice recordings and prompts go to Anthropic (`REQUIREMENTS.md:10`).
+**Q9. Name and licensing.** The requirements notes record a name conflict you accepted. Using "Claude" in a product name or description can raise trademark questions. Voice recordings and prompts go to Anthropic.
 - A. Check the name and wording with counsel before any public step (G12). This costs money, so it is a spending decision for you.
 - B. Publish and handle objections later.
 Recommendation: A.
@@ -417,7 +417,7 @@ Recommendation: A. It keeps the default setup within reach of a non-technical us
 - C. Publish Foreman alongside Relay Chief, as its own repository with its own license check and its own approval (G12).
 Recommendation: A if Foreman is public under a license compatible with MIT. You know whether it is. If not, choose between C and B: C keeps your requirement and adds a second public project, and B ships sooner and without it. The guide cannot name a prerequisite that users cannot get.
 
-**Q12. Does the owner's rule for push, delete and send override `REQUIREMENTS.md` item 18 for users who chose bypass?** Item 18 says messages to real people, deletions, purchases and infrastructure changes wait for a typed yes, and that a spoken yes never approves one. Under bypass, a push, a delete or a send runs with no prompt, so a spoken request can carry one out.
+**Q12. Does the owner's rule for push, delete and send override item 18 for users who chose bypass?** Item 18 says messages to real people, deletions, purchases and infrastructure changes wait for a typed yes, and that a spoken yes never approves one. Under bypass, a push, a delete or a send runs with no prompt, so a spoken request can carry one out.
 - A. The owner's rule overrides item 18 for bypass users. The read-back stays as an instruction only, and item 18 reads "under Careful, a spoken yes never approves one".
 - B. Item 18 keeps its wording everywhere, and the product says plainly that under bypass it is not enforced.
 Recommendation (a reviewer's, not a decision): A.
