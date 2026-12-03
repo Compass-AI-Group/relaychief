@@ -41,6 +41,12 @@ Relay Chief offers two ways for Claude Code to ask for permission:
   on for you. In bypass, Claude Code does not ask before most actions, so a push, a
   delete or a message to a real person runs without a question.
 
+## Known issue: local checker with a small window
+
+If you point Claude Code's auto mode checker at a local model with a small context window, the checker prompt can grow past that window. Every check is then refused with a context-length error, and Claude Code does not compact the session or show a message (seen in the session, not in logs). The reporter saw the same command refused again and again and calls it a loop. Relay Chief does not change this behavior.
+
+Issue: https://github.com/Compass-AI-Group/relaychief/issues/4
+
 ## Lessons learned with voice mode
 
 - A chat that starts in voice does not load the connector tools. Type one short message
